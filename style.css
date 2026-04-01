@@ -1,0 +1,298 @@
+ /* -----------------------------
+   RESET & BASE
+------------------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --main: #ff6b00;
+    --dark: #111;
+    --light: #f4f4f4;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--light);
+    scroll-behavior: smooth;
+}
+
+/* -----------------------------
+   HEADER
+------------------------------ */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--dark);
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--main);
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--main);
+}
+
+/* -----------------------------
+   HERO
+------------------------------ */
+.hero {
+    height: 100vh;
+    background: url('assets/hero.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 70px;
+}
+
+.hero h1 {
+    font-size: 50px;
+    color: white;
+    background: rgba(0,0,0,0.6);
+    padding: 20px 30px;
+    border-radius: 10px;
+}
+
+/* -----------------------------
+   SECTIONS
+------------------------------ */
+.card-section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* -----------------------------
+   GRID LAYOUT
+------------------------------ */
+.grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* -----------------------------
+   CARD STYLE
+------------------------------ */
+.department-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.department-card:hover {
+    transform: translateY(-8px);
+}
+
+/* TEXT */
+.department-card h3 {
+    margin-bottom: 10px;
+}
+
+.department-card p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+/* -----------------------------
+   IMAGE ROW / SLIDER SUPPORT
+------------------------------ */
+.card-image-row,
+.slider {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.card-image-row img,
+.slider img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* -----------------------------
+   VISIONARY / CHURCH
+------------------------------ */
+.content-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+#visionary img,
+#church img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+/* -----------------------------
+   CONTACT
+------------------------------ */
+.contact {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    max-width: 500px;
+    margin: 10px auto;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    display: block;
+}
+
+.contact button {
+    padding: 12px 25px;
+    background: var(--main);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* -----------------------------
+   WHATSAPP BUTTON
+------------------------------ */
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: green;
+    color: white;
+    padding: 14px;
+    border-radius: 50%;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+/* -----------------------------
+   IMAGE MODAL
+------------------------------ */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.image-modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+.image-modal .close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+/* -----------------------------
+   LIVE SERVICE BANNER
+------------------------------ */
+.live-banner {
+    background: red;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+}
+
+/* -----------------------------
+   DARK MODE
+------------------------------ */
+.dark-mode {
+    background: #111;
+    color: white;
+}
+
+.dark-mode .department-card {
+    background: #1e1e1e;
+}
+
+.dark-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* -----------------------------
+   FADE-IN ANIMATION
+------------------------------ */
+.fade-in-effect {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s ease;
+}
+
+.fade-in-effect.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* -----------------------------
+   RESPONSIVE
+------------------------------ */
+@media(max-width:768px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+}
